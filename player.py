@@ -27,7 +27,7 @@ class Player:
 		j = int(next_x // 50)
 
 		if 0 <= i < 12 and 0 <= j < 16:
-			return map_grid[i][j] == 0
+			return map_grid[i][j] == 0 or  map_grid[i][j] == 4
 		return False
 	def draw(self, screen):
 		screen.blit(self.image,(self.x, self.y))
@@ -53,7 +53,6 @@ class Player:
 				self.x_change = self.next_x_change
 				self.y_change = self.next_y_change
 
-				# Update rotation only when the direction successfully changes
 				if self.x_change == -5:
 					self.image = pygame.transform.flip(
 						pygame.transform.scale(pygame.image.load("pacman.png"), (50, 50)), True, False)
